@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                            950: '#042f2e',
+                        },
+                        secondary: {
+                            50: '#fdf4ff',
+                            100: '#fae8ff',
+                            200: '#f5d0fe',
+                            300: '#f0abfc',
+                            400: '#e879f9',
+                            500: '#d946ef',
+                            600: '#c026d3',
+                            700: '#a21caf',
+                            800: '#86198f',
+                            900: '#701a75',
+                            950: '#4a044e',
+                        },
+                        dark: '#1e1b4b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -10px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 20px rgba(20, 184, 166, 0.3)',
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02)'
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .clip-path-slant { clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%); }
+        .clip-path-slant-rev { clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%); }
+        .glass-effect { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .gradient-text { background: linear-gradient(135deg, #0d9488 0%, #701a75 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-scroll {
+            animation: scroll 30s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="header" class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-secondary-600 flex items-center justify-center text-white text-xl shadow-lg group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <span class="text-2xl font-bold font-display tracking-tight text-slate-900">Wasla<span class="text-primary-600">.</span></span>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-8 font-medium text-slate-600">
+                <a href="#hero" class="hover:text-primary-600 transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary-600 after:transition-all hover:after:w-full">Home</a>
+                <a href="#services" class="hover:text-primary-600 transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary-600 after:transition-all hover:after:w-full">Services</a>
+                <a href="#counselors" class="hover:text-primary-600 transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary-600 after:transition-all hover:after:w-full">Our Counselors</a>
+                <a href="#process" class="hover:text-primary-600 transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary-600 after:transition-all hover:after:w-full">How it Works</a>
+                <a href="#testimonials" class="hover:text-primary-600 transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary-600 after:transition-all hover:after:w-full">Testimonials</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden lg:inline-flex px-6 py-2.5 rounded-full bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 transition-all text-sm">Log In</a>
+                <a href="#appointment" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-semibold shadow-lg shadow-primary-500/30 hover:shadow-primary-600/50 hover:-translate-y-0.5 transition-all text-sm flex items-center gap-2">
+                    Book Session <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden bg-white">
+        <!-- Background Decor -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-slate-50 clip-path-slant opacity-50 pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-200 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+        <div class="absolute top-1/2 left-0 w-72 h-72 bg-secondary-200 rounded-full blur-3xl opacity-20"></div>
+
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="space-y-8 animate-fade-in-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 border border-primary-100 text-primary-700 text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-primary-500 animate-ping"></span>
+                        Emirates Campus Counseling Center
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-7xl font-bold font-display leading-[1.1] text-slate-900">
+                        Find Clarity in Your <span class="gradient-text">Academic Journey</span>
+                    </h1>
+                    
+                    <p class="text-lg text-slate-600 leading-relaxed max-w-xl">
+                        Navigating university life can be challenging. Our professional counselors are here to guide you through career planning, academic hurdles, and personal growth.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="#services" class="px-8 py-4 rounded-xl bg-slate-900 text-white font-semibold text-center hover:bg-slate-800 transition-all shadow-xl shadow-slate-900/20 flex items-center justify-center gap-3">
+                            Explore Services
+                        </a>
+                        <a href="#process" class="px-8 py-4 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-center hover:bg-slate-50 transition-all flex items-center justify-center gap-3 group">
+                            <div class="w-8 h-8 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                            </div>
+                            How We Help
+                        </a>
+                    </div>
+
+                    <div class="pt-8 flex items-center gap-4 text-sm text-slate-500 font-medium">
+                        <div class="flex -space-x-3">
+                            <img src="https://www.shutterstock.com/shutterstock/videos/2370458/thumb/1.jpg?ip=x480" class="w-10 h-10 rounded-full border-2 border-white object-cover" alt="Student">
+                            <img src="https://i.pinimg.com/236x/25/d1/e2/25d1e2b7f99611629c5544fdfab526b9.jpg" class="w-10 h-10 rounded-full border-2 border-white object-cover" alt="Student">
+                            <img src="https://media.istockphoto.com/id/645075706/photo/mature-businessman-smiling-wearing-classic-suit.jpg?s=612x612&w=0&k=20&c=nwkIaq8_3EJg9fFWMVYMv4y7kLwUuHBL8Np6Nigwhg4=" class="w-10 h-10 rounded-full border-2 border-white object-cover" alt="Student">
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-xs text-slate-600">+2k</div>
+                        </div>
+                        <p>Students helped this semester</p>
+                    </div>
+                </div>
+
+                <div class="relative lg:h-[600px] w-full flex items-center justify-center">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary-100 to-secondary-100 rounded-[3rem] transform rotate-3 scale-95"></div>
+                    <div class="relative w-full h-full rounded-[2.5rem] overflow-hidden shadow-2xl bg-white border-8 border-white transform -rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/c084293bb4-c3df9e485490d417573e.png" alt="modern 3d illustration of diverse university students sitting on giant 3d letters spelling HELP, studying, chatting, laptop, books, clean blue background, pixar style" />
+                        
+                        <!-- Floating Card 1 -->
+                        <div class="absolute bottom-10 left-8 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-lg border border-slate-100 max-w-[200px] animate-bounce" style="animation-duration: 3s;">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <span class="text-xs font-bold text-slate-800">Session Booked</span>
+                            </div>
+                            <p class="text-[10px] text-slate-500">Your career guidance session is confirmed for tomorrow.</p>
+                        </div>
+
+                         <!-- Floating Card 2 -->
+                         <div class="absolute top-10 right-8 bg-white/95 backdrop-blur-sm p-3 rounded-xl shadow-lg border border-slate-100 flex items-center gap-3 animate-pulse">
+                            <div class="w-10 h-10 rounded-full bg-secondary-100 text-secondary-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold text-slate-800">Scholarships</div>
+                                <div class="text-[10px] text-slate-500">Applications Open</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners/Trust -->
+    <section class="py-10 border-y border-slate-100 bg-slate-50/50 overflow-hidden">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+            <p class="text-center text-sm font-semibold text-slate-400 uppercase tracking-widest mb-8">Trusted by Departments Across Campus</p>
+            <div class="relative">
+                <div class="flex animate-scroll">
+                    <div class="flex gap-12 lg:gap-20 items-center whitespace-nowrap">
+                        <div class="text-2xl font-bold text-slate-700 flex items-center gap-2"><i class="fa-solid fa-flask text-primary-600"></i> Science Dept.</div>
+                        <div class="text-2xl font-bold text-slate-700 flex items-center gap-2"><i class="fa-solid fa-palette text-secondary-600"></i> Arts Faculty</div>
+                        <div class="text-2xl font-bold text-slate-700 flex items-center gap-2"><i class="fa-solid fa-briefcase text-blue-600"></i> Business School</div>
+                        <div class="text-2xl font-bold text-slate-700 flex items-center gap-2"><i class="fa-solid fa-microchip text-purple-600"></i> Engineering</div>
+                        <div class="text-2xl font-bold text-slate-700 flex items-center gap-2"><i class="fa-solid fa-heart-pulse text-red-600"></i> Health Sciences</div>
+                    </div>
+                    <div class="flex gap-12 lg:gap-20 items-center whitespace-nowrap ml-12 lg:ml-20">
+                        <div class="text-2xl font-bold text-slate-700 flex items-center gap-2"><i class="fa-solid fa-flask text-primary-600"></i> Science Dept.</div>
+                        <div class="text-2xl font-bold text-slate-700 flex items-center gap-2"><i class="fa-solid fa-palette text-secondary-600"></i> Arts Faculty</div>
+                        <div class="text-2xl font-bold text-slate-700 flex items-center gap-2"><i class="fa-solid fa-briefcase text-blue-600"></i> Business School</div>
+                        <div class="text-2xl font-bold text-slate-700 flex items-center gap-2"><i class="fa-solid fa-microchip text-purple-600"></i> Engineering</div>
+                        <div class="text-2xl font-bold text-slate-700 flex items-center gap-2"><i class="fa-solid fa-heart-pulse text-red-600"></i> Health Sciences</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-white relative">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-primary-600 font-bold tracking-wider uppercase text-sm">Our Expertise</span>
+                <h2 class="text-4xl lg:text-5xl font-display font-bold text-slate-900 mt-3 mb-6">How Can We Help You?</h2>
+                <p class="text-lg text-slate-600">Our counselors are your go-to guide for navigating the complexities of university life and planning your future success.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service Card 1 -->
+                <div id="service-card-1" class="group bg-slate-50 rounded-3xl overflow-hidden hover:bg-white hover:shadow-xl hover:shadow-primary-900/5 transition-all duration-300 border border-transparent hover:border-slate-100 relative">
+                    <div class="h-48 overflow-hidden relative">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop" alt="career planning workspace with laptop and documents" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 w-12 h-12 rounded-xl bg-white shadow-lg flex items-center justify-center text-xl text-primary-600 group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Career Planning</h3>
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">Align your academic path with your career goals. Get help with CVs, internships, and job market insights.</p>
+                        <a href="#" class="inline-flex items-center text-primary-600 font-semibold text-sm hover:gap-2 transition-all">Learn more <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div id="service-card-2" class="group bg-slate-50 rounded-3xl overflow-hidden hover:bg-white hover:shadow-xl hover:shadow-secondary-900/5 transition-all duration-300 border border-transparent hover:border-slate-100 relative">
+                    <div class="h-48 overflow-hidden relative">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=300&fit=crop" alt="student studying with books and notes" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 w-12 h-12 rounded-xl bg-white shadow-lg flex items-center justify-center text-xl text-secondary-600 group-hover:bg-secondary-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Academic Issues</h3>
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">Struggling with coursework or time management? We provide strategies to boost your academic performance.</p>
+                        <a href="#" class="inline-flex items-center text-secondary-600 font-semibold text-sm hover:gap-2 transition-all">Learn more <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div id="service-card-3" class="group bg-slate-50 rounded-3xl overflow-hidden hover:bg-white hover:shadow-xl hover:shadow-blue-900/5 transition-all duration-300 border border-transparent hover:border-slate-100 relative">
+                    <div class="h-48 overflow-hidden relative">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://transform.octanecdn.com/crop/1600x1200/https://octanecdn.com/cloudminderscom/cloudminderscom_749737070.jpeg?focal=60,31" alt="compass and map for direction finding" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 w-12 h-12 rounded-xl bg-white shadow-lg flex items-center justify-center text-xl text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Major Discovery</h3>
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">Unsure about your major? Take our assessments and consult with experts to find your true calling.</p>
+                        <a href="#" class="inline-flex items-center text-blue-600 font-semibold text-sm hover:gap-2 transition-all">Learn more <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div id="service-card-4" class="group bg-slate-50 rounded-3xl overflow-hidden hover:bg-white hover:shadow-xl hover:shadow-emerald-900/5 transition-all duration-300 border border-transparent hover:border-slate-100 relative">
+                    <div class="h-48 overflow-hidden relative">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&h=300&fit=crop" alt="graduation cap and diploma representing scholarships" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 w-12 h-12 rounded-xl bg-white shadow-lg flex items-center justify-center text-xl text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Scholarships</h3>
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">Get guidance on scholarship applications, financial aid opportunities, and grant writing support.</p>
+                        <a href="#" class="inline-flex items-center text-emerald-600 font-semibold text-sm hover:gap-2 transition-all">Learn more <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us / Statistics -->
+    <section id="stats" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl lg:text-4xl font-display font-bold mb-6">Empowering Student Success Through Guidance</h2>
+                    <p class="text-slate-400 mb-8 text-lg">We believe every student deserves the support they need to thrive. Our data shows the positive impact of counseling on student retention and happiness.</p>
+                    
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="border-l-4 border-primary-500 pl-6">
+                            <div class="text-4xl font-bold text-white mb-1">98%</div>
+                            <div class="text-sm text-slate-400">Student Satisfaction</div>
+                        </div>
+                        <div class="border-l-4 border-secondary-500 pl-6">
+                            <div class="text-4xl font-bold text-white mb-1">5k+</div>
+                            <div class="text-sm text-slate-400">Sessions Conducted</div>
+                        </div>
+                        <div class="border-l-4 border-blue-500 pl-6">
+                            <div class="text-4xl font-bold text-white mb-1">45+</div>
+                            <div class="text-sm text-slate-400">Expert Counselors</div>
+                        </div>
+                        <div class="border-l-4 border-emerald-500 pl-6">
+                            <div class="text-4xl font-bold text-white mb-1">24/7</div>
+                            <div class="text-sm text-slate-400">Online Support</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-800 rounded-3xl p-8 border border-slate-700 shadow-2xl">
+                    <h3 class="text-xl font-bold mb-6">Annual Impact Report</h3>
+                    <div id="impactChart" class="h-[300px] w-full"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Counselors Section -->
+    <section id="counselors" class="py-24 bg-slate-50">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+            <div class="flex flex-col lg:flex-row justify-between items-end mb-16 gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-secondary-600 font-bold tracking-wider uppercase text-sm">Meet The Team</span>
+                    <h2 class="text-4xl font-display font-bold text-slate-900 mt-3">Our Expert Counselors</h2>
+                    <p class="text-lg text-slate-600 mt-4">Professionals dedicated to your mental well-being and academic success.</p>
+                </div>
+                <a href="#" class="px-6 py-3 rounded-xl border-2 border-slate-200 text-slate-700 font-semibold hover:border-primary-600 hover:text-primary-600 transition-colors">View All Team</a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Counselor 1 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/990ef98902-ecdba4fa377697c1c059.png" alt="professional headshot of a friendly female academic counselor, glasses, smiling warmly, office background" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div class="flex gap-3">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary-600 transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary-600 transition-all"><i class="fa-solid fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-xs font-bold text-primary-600 mb-2 uppercase tracking-wide">Career Specialist</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Dr. Sarah Jenkins</h3>
+                        <p class="text-slate-500 mb-4 text-sm">PhD in Psychology</p>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">Specializing in career transitions and internship placements for engineering students.</p>
+                        <button class="w-full py-3 rounded-xl bg-slate-50 text-slate-700 font-semibold hover:bg-primary-50 hover:text-primary-700 transition-colors border border-slate-100">Book Appointment</button>
+                    </div>
+                </div>
+
+                <!-- Counselor 2 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/28c2bdaa36-102c00f873ee1a299174.png" alt="professional headshot of a male academic advisor, mid 40s, beard, smart casual, smiling, library background" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div class="flex gap-3">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary-600 transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary-600 transition-all"><i class="fa-solid fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-xs font-bold text-secondary-600 mb-2 uppercase tracking-wide">Academic Advisor</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Prof. David Chen</h3>
+                        <p class="text-slate-500 mb-4 text-sm">MEd in Counseling</p>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">Expert in study skills, time management, and overcoming academic anxiety.</p>
+                        <button class="w-full py-3 rounded-xl bg-slate-50 text-slate-700 font-semibold hover:bg-secondary-50 hover:text-secondary-700 transition-colors border border-slate-100">Book Appointment</button>
+                    </div>
+                </div>
+
+                <!-- Counselor 3 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/0ce67d927c-16346cec05005f9b5506.png" alt="professional headshot of a young female student counselor, hijab, friendly smile, campus background" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div class="flex gap-3">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary-600 transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary-600 transition-all"><i class="fa-solid fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-xs font-bold text-blue-600 mb-2 uppercase tracking-wide">Scholarship Mentor</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Amina Al-Fayed</h3>
+                        <p class="text-slate-500 mb-4 text-sm">MA in Education</p>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">Guiding students through scholarship applications and financial aid processes.</p>
+                        <button class="w-full py-3 rounded-xl bg-slate-50 text-slate-700 font-semibold hover:bg-blue-50 hover:text-blue-700 transition-colors border border-slate-100">Book Appointment</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-24 bg-white relative">
+         <div class="absolute left-0 top-1/4 w-full h-1/2 bg-slate-50 -skew-y-3 z-0"></div>
+         <div class="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-primary-600 font-bold tracking-wider uppercase text-sm">Simple Process</span>
+                <h2 class="text-4xl font-display font-bold text-slate-900 mt-3">Your Journey to Success</h2>
+            </div>
+
+            <div class="relative">
+                <!-- Connecting Line -->
+                <div class="hidden lg:block absolute top-1/2 left-0 w-full h-0.5 bg-slate-200 -translate-y-1/2 z-0"></div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Step 1 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100 relative z-10 text-center group hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-primary-100 text-primary-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-primary-600 group-hover:text-white transition-colors">1</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Sign Up</h3>
+                        <p class="text-slate-600 text-sm">Create your student profile using your university ID.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100 relative z-10 text-center group hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-secondary-100 text-secondary-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-secondary-600 group-hover:text-white transition-colors">2</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Choose Topic</h3>
+                        <p class="text-slate-600 text-sm">Select the area you need help with: Career, Academic, etc.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100 relative z-10 text-center group hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">3</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Book Slot</h3>
+                        <p class="text-slate-600 text-sm">Pick a time that fits your schedule with your preferred counselor.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100 relative z-10 text-center group hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">4</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Get Guided</h3>
+                        <p class="text-slate-600 text-sm">Attend the session and start your journey to clarity.</p>
+                    </div>
+                </div>
+            </div>
+         </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-24 bg-slate-50">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+            <h2 class="text-4xl font-display font-bold text-center text-slate-900 mb-16">Stories from Campus</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 relative">
+                    <i class="fa-solid fa-quote-right absolute top-8 right-8 text-4xl text-slate-100"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://www.shutterstock.com/image-photo/portrait-smiling-old-woman-outdoor-260nw-2587333281.jpg" class="w-14 h-14 rounded-full object-cover" alt="User">
+                        <div>
+                            <h4 class="font-bold text-slate-900">Jessica M.</h4>
+                            <p class="text-xs text-slate-500">Business Administration, Year 3</p>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">"I was completely lost about my major choice. The assessment tools and counseling sessions helped me realize my passion for marketing. I'm now interning at a top firm!"</p>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 relative">
+                    <i class="fa-solid fa-quote-right absolute top-8 right-8 text-4xl text-slate-100"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMtGuIIVIyiqj9v-0c---Kc7BNSA1EZJ6uDw&s" class="w-14 h-14 rounded-full object-cover" alt="User">
+                        <div>
+                            <h4 class="font-bold text-slate-900">Ahmed K.</h4>
+                            <p class="text-xs text-slate-500">Computer Science, Year 2</p>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">"Balancing coding projects and exams was burning me out. My counselor helped me create a realistic study schedule that saved my semester."</p>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 relative">
+                    <i class="fa-solid fa-quote-right absolute top-8 right-8 text-4xl text-slate-100"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://thestoryexchange.org/app/uploads/2019/09/30082302878_8ff5ae5404_z.jpg" class="w-14 h-14 rounded-full object-cover" alt="User">
+                        <div>
+                            <h4 class="font-bold text-slate-900">Layla R.</h4>
+                            <p class="text-xs text-slate-500">Fine Arts, Year 4</p>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">"The scholarship guidance was invaluable. I didn't know how to write a grant proposal, but with their help, I secured funding for my final exhibition."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+            <div class="grid lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-5">
+                    <span class="text-primary-600 font-bold tracking-wider uppercase text-sm">Common Questions</span>
+                    <h2 class="text-4xl font-display font-bold text-slate-900 mt-3 mb-6">Got Questions? We Have Answers.</h2>
+                    <p class="text-lg text-slate-600 mb-8">Can't find what you're looking for? Reach out to our support team directly.</p>
+                    <a href="#contact" class="inline-flex px-6 py-3 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800 transition-colors">Contact Support</a>
+                    
+                    <div class="mt-12 p-6 bg-primary-50 rounded-2xl border border-primary-100">
+                        <h4 class="font-bold text-primary-900 mb-2">Emergency Help</h4>
+                        <p class="text-sm text-primary-700 mb-4">If you are in immediate distress, please contact campus security or the 24/7 helpline.</p>
+                        <div class="flex items-center gap-2 text-primary-800 font-bold text-lg">
+                            <i class="fa-solid fa-phone"></i> 800-CAMPUS-HELP
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 space-y-4">
+                    <!-- FAQ Item 1 -->
+                    <details class="group bg-slate-50 p-6 rounded-2xl border border-slate-100 open:bg-white open:shadow-lg open:ring-1 open:ring-slate-200 transition-all">
+                        <summary class="flex justify-between items-center font-bold text-slate-900 cursor-pointer list-none">
+                            <span>Is counseling confidential?</span>
+                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-slate-400"></i></span>
+                        </summary>
+                        <div class="text-slate-600 mt-4 text-sm leading-relaxed">
+                            Yes, absolutely. All sessions are strictly confidential. Information is only shared if there is an immediate risk of harm to yourself or others, in accordance with legal and ethical guidelines.
+                        </div>
+                    </details>
+                    
+                    <!-- FAQ Item 2 -->
+                    <details class="group bg-slate-50 p-6 rounded-2xl border border-slate-100 open:bg-white open:shadow-lg open:ring-1 open:ring-slate-200 transition-all">
+                        <summary class="flex justify-between items-center font-bold text-slate-900 cursor-pointer list-none">
+                            <span>How many sessions can I book?</span>
+                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-slate-400"></i></span>
+                        </summary>
+                        <div class="text-slate-600 mt-4 text-sm leading-relaxed">
+                            Every student is entitled to 10 free sessions per academic year. Additional sessions can be arranged based on individual needs and counselor recommendations.
+                        </div>
+                    </details>
+
+                    <!-- FAQ Item 3 -->
+                    <details class="group bg-slate-50 p-6 rounded-2xl border border-slate-100 open:bg-white open:shadow-lg open:ring-1 open:ring-slate-200 transition-all">
+                        <summary class="flex justify-between items-center font-bold text-slate-900 cursor-pointer list-none">
+                            <span>Can I choose my counselor?</span>
+                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-slate-400"></i></span>
+                        </summary>
+                        <div class="text-slate-600 mt-4 text-sm leading-relaxed">
+                            Yes, you can browse counselor profiles and select someone who specializes in your area of concern or whom you feel comfortable with.
+                        </div>
+                    </details>
+
+                     <!-- FAQ Item 4 -->
+                     <details class="group bg-slate-50 p-6 rounded-2xl border border-slate-100 open:bg-white open:shadow-lg open:ring-1 open:ring-slate-200 transition-all">
+                        <summary class="flex justify-between items-center font-bold text-slate-900 cursor-pointer list-none">
+                            <span>Do you offer online sessions?</span>
+                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-slate-400"></i></span>
+                        </summary>
+                        <div class="text-slate-600 mt-4 text-sm leading-relaxed">
+                            We offer both in-person sessions at the Student Center and virtual sessions via our secure video platform for your convenience.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment/Contact CTA -->
+    <section id="appointment" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-slate-50 clip-path-slant-rev"></div>
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-[3rem] p-12 lg:p-20 text-white shadow-2xl relative overflow-hidden">
+                <!-- Decorative Circles -->
+                <div class="absolute top-0 left-0 w-64 h-64 bg-primary-500 rounded-full mix-blend-overlay filter blur-3xl opacity-20"></div>
+                <div class="absolute bottom-0 right-0 w-96 h-96 bg-secondary-500 rounded-full mix-blend-overlay filter blur-3xl opacity-20"></div>
+
+                <div class="grid lg:grid-cols-2 gap-16 relative z-10">
+                    <div>
+                        <h2 class="text-4xl lg:text-5xl font-display font-bold mb-6">Ready to Take the Next Step?</h2>
+                        <p class="text-slate-300 text-lg mb-8 leading-relaxed">Don't let uncertainty hold you back. Schedule a session today and start building the future you deserve.</p>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-primary-400">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold">Student Center, Building B</div>
+                                    <div class="text-sm text-slate-400">Room 304, 3rd Floor</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-secondary-400">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold">counseling@emiratescampus.edu</div>
+                                    <div class="text-sm text-slate-400">We reply within 24 hours</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white text-slate-800 rounded-2xl p-8 shadow-xl">
+                        <form onsubmit="event.preventDefault();" class="space-y-4">
+                            <h3 class="text-2xl font-bold mb-6">Quick Appointment Request</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">First Name</label>
+                                    <input type="text" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition-all" placeholder="John">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Last Name</label>
+                                    <input type="text" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition-all" placeholder="Doe">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Student Email</label>
+                                <input type="email" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition-all" placeholder="id@student.edu">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Topic</label>
+                                <select class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition-all">
+                                    <option>Career Planning</option>
+                                    <option>Academic Issues</option>
+                                    <option>Major Discovery</option>
+                                    <option>Scholarships</option>
+                                    <option>Personal Counseling</option>
+                                </select>
+                            </div>
+                            <button class="w-full py-4 rounded-xl bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-bold shadow-lg shadow-primary-500/20 hover:shadow-primary-600/40 hover:-translate-y-1 transition-all mt-4">
+                                Request Appointment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-slate-950 text-slate-300 py-20 border-t border-slate-900">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <a href="#" class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-secondary-600 flex items-center justify-center text-white text-sm shadow-lg">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <span class="text-xl font-bold font-display text-white">Wasla<span class="text-primary-500">.</span></span>
+                    </a>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">Empowering students to achieve their full potential through professional guidance and support.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Our Counselors</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Services</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Events & Workshops</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Student Resources</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Services</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Career Guidance</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Academic Support</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Mental Health</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Scholarship Aid</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Crisis Intervention</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Newsletter</h4>
+                    <p class="text-slate-400 text-sm mb-4">Subscribe to get the latest updates on workshops and opportunities.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email address" class="bg-slate-900 border border-slate-800 text-white px-4 py-2 rounded-l-lg outline-none focus:border-primary-600 w-full text-sm">
+                        <button class="bg-primary-600 text-white px-4 py-2 rounded-r-lg hover:bg-primary-500 transition-colors"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+                <p>&copy; 2026 Emirates Campus. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts for Charts -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script>
+        window.addEventListener('load', function() {
+            try {
+                // Impact Chart
+                const impactTrace1 = {
+                    x: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    y: [65, 75, 70, 85, 90, 95],
+                    type: 'scatter',
+                    mode: 'lines+markers',
+                    name: 'Student Retention',
+                    line: { color: '#14b8a6', width: 3 },
+                    marker: { size: 8 }
+                };
+
+                const impactTrace2 = {
+                    x: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    y: [40, 50, 55, 65, 75, 80],
+                    type: 'bar',
+                    name: 'Sessions Booked',
+                    marker: { color: '#3b82f6' },
+                    opacity: 0.5
+                };
+
+                const layout = {
+                    paper_bgcolor: 'rgba(0,0,0,0)',
+                    plot_bgcolor: 'rgba(0,0,0,0)',
+                    showlegend: true,
+                    legend: { orientation: 'h', y: -0.2, font: { color: '#94a3b8' } },
+                    margin: { t: 20, r: 20, b: 40, l: 40 },
+                    xaxis: { 
+                        showgrid: false, 
+                        tickfont: { color: '#94a3b8' } 
+                    },
+                    yaxis: { 
+                        showgrid: true, 
+                        gridcolor: '#334155',
+                        tickfont: { color: '#94a3b8' } 
+                    }
+                };
+
+                const config = {responsive: true, displayModeBar: false};
+                Plotly.newPlot('impactChart', [impactTrace2, impactTrace1], layout, config);
+
+            } catch(e) {
+                console.error("Chart Error:", e);
+                document.getElementById('impactChart').innerHTML = '<div class="flex items-center justify-center h-full text-slate-500">Chart loading failed</div>';
+            }
+        });
+    </script>
+</body>
+</html>
